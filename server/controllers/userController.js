@@ -27,7 +27,10 @@ const getCurrentUser = async(req,res)=>{
     const user =await User.findOne({_id:userId}).select('-password').populate({
         path:'items',
         select:'title description category location status type date images thumbnail',
-    });
+    }).populate({
+        path:'friends',
+        select : 'name profileImage'
+    }).select('-verificationToken -isVerified -verified -passwordToken -passwordTokenExpirationDate');
     res.status(StatusCodes.OK).json({user,categories,locations,branches});
 }
 
@@ -43,7 +46,7 @@ const updateUser = async(req,res)=>{
     checkPermissions(req.user,user._id);
 
     if(profileImage && profileImage!==""){
-        if(profileImage == "https://res.cloudinary.com/drnrsxnx9/image/upload/v1721289157/Lost-and-Found/tmp-1-1721289111010_xglzvn.png"){
+        if(user.profileImage === "https://res.cloudinary.com/drnrsxnx9/image/upload/v1721745779/Lost-and-Found/tmp-1-1721745729845_ch9cnb.png"){
             user.profileImage=profileImage;
         }
         else{

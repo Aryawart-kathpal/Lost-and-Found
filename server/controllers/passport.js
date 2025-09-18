@@ -4,6 +4,7 @@ const User = require('../models/User');
 const Token = require('../models/Token');
 const crypto = require('crypto');
 const CustomError = require('../errors');
+const { log } = require('console');
 
 passport.use(new GoogleStrategy({
     clientID : process.env.GOOGLE_CLIENT_ID,
@@ -12,12 +13,8 @@ passport.use(new GoogleStrategy({
 },/* **CORRECT */ 
     async(accessToken,refreshToken,profile,done) =>{
         const existingUser = await User.findOne({googleId:profile.id});
+        // I think I would have to delete this user
         if(existingUser){
-            const existingToken = await Token.findOne({user:existingUser._id});
-            const {isValid} = existingToken;
-            if(!isValid){
-                throw new CustomError.UnauthenticatedError('Unable to Login');
-            }
             return done(null,existingUser);
         }
 
@@ -36,8 +33,11 @@ passport.serializeUser((user,done)=>{
     done(null,user.id);
 });
 
-passport.deserializeUser((id,done)=>{
-    User.findById(id,(err,user)=>{
-        done(err,user);
-    })
+passport.deserializeUser(async (id,done)=>{
+    try {
+        const user = await User.findById(id);
+        done(null,user);
+    } catch (error) {
+        done(error,null);
+    }
 });

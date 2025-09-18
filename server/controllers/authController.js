@@ -12,13 +12,14 @@ const register = async(req,res)=>{
     if(userAlreadyExists){
         throw new CustomError.BadRequestError(`User already exists with email : ${email}`);
     }
-
+    console.log("I am here");
+    
     const verificationToken = crypto.randomBytes(40).toString('hex');
 
     const user = await User.create({name,email,password,verificationToken});
-
+    console.log("I am here 2");
     await sendVerificationEmail({name,email,verificationToken})
-
+    console.log("I am here 3");
     res.status(StatusCodes.CREATED).json({msg:'Success!! Please verify your email account'});
 }
 

@@ -2,6 +2,30 @@ const mongoose = require('mongoose');
 const validator = require('validator');
 const bcrypt = require('bcryptjs');
 
+const messagesSchema = new mongoose.Schema({
+    user:{
+        type:mongoose.Schema.ObjectId,
+    },
+    messages:{
+        type:[
+                {
+                    message:String,
+                    status:{
+                        type:String,
+                        enum:{
+                            values:['send','receive'],
+                            message: '{VALUE} is not possible',
+                        }
+                    },
+                    time:{
+                        type:Date,
+                        default:new Date(Date.now()),
+                    }
+                }
+        ]
+    }
+});
+
 const userSchema = new mongoose.Schema({
     name:{
         type:String,
@@ -53,7 +77,7 @@ const userSchema = new mongoose.Schema({
     },
     profileImage : {
         type:String,
-        default:"https://res.cloudinary.com/drnrsxnx9/image/upload/v1721289157/Lost-and-Found/tmp-1-1721289111010_xglzvn.png",
+        default:"https://res.cloudinary.com/drnrsxnx9/image/upload/v1721745779/Lost-and-Found/tmp-1-1721745729845_ch9cnb.png",
     },
     branch:{
         type:String,
@@ -61,7 +85,25 @@ const userSchema = new mongoose.Schema({
             values:['Computer Engineering','Information Technology','Electronics and Telecommunication','Mechanical Engineering','Civil Engineering','Electrical Engineering','Production Engineering'],
             message:"{VALUE} is not supported",
         },
-        required:true,
+    },
+    friends:{
+        type:[
+            {
+                type:mongoose.Schema.ObjectId,
+                ref:'User'
+            }
+        ]
+    },
+    requests:{
+        type:[
+            {
+                type:mongoose.Schema.ObjectId,
+                ref:'User',
+            }
+        ],
+    },
+    messages:{
+        type:[messagesSchema],
     }
 },{timestamps:true});
 

@@ -43,7 +43,9 @@ router.get('/google/callback',passport.authenticate('google',{
             const tokenUser = createTokenUser(req.user);
             attachCookiesToResponse({res,user:tokenUser,refreshToken});
             // console.log("Here I am");
-            return res.redirect('http://localhost:5173/');//?? **CORRECT THIS**
+            
+            // return res.redirect('http://localhost:5173/');//?? **CORRECT THIS**
+            return res.redirect(`http://localhost:5173/google?user=${encodeURIComponent(JSON.stringify(tokenUser))}`);
         } catch (error) {
             throw new CustomError.UnauthenticatedError('Unable to Login');
         }
