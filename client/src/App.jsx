@@ -1,5 +1,5 @@
 import {RouterProvider,createBrowserRouter}  from "react-router-dom";
-import { HomeLayout,Error, Landing, Login, Register,VerifyEmail,ResetPassword,About,Items,Contact, Profile, SingleItem} from "./pages";
+import { HomeLayout,Error, Landing, Login, Register,VerifyEmail,ResetPassword,About,Items,Contact, Profile, SingleItem,Logout,Google,Messages} from "./pages";
 import { ErrorElement,ProfileItems,Resolved } from "./components";
 
 //loaders
@@ -10,6 +10,9 @@ import { loader as singleItemLoader } from "./pages/SingleItem";
 import { loader as itemsLoader } from "./pages/Items";
 import {loader as profileLoader} from "./pages/Profile";
 import { loader as resolvedLoader } from "./components/Resolved";
+import {loader as logoutLoader} from "./pages/Logout";
+import {loader as googleLoader} from "./pages/Google";
+import { loader as messagesLoader } from "./pages/Messages";
 
 //actions
 import {action as loginAction} from "./pages/Login";
@@ -62,6 +65,11 @@ const router = createBrowserRouter([
     action:loginAction(store),
   },
   {
+    path:'/logout',
+    element:<Logout/>,
+    loader:logoutLoader(store),
+  },
+  {
     path:'register',
     element:<Register/>,
     errorElement:<Error/>,
@@ -84,23 +92,33 @@ const router = createBrowserRouter([
     path : '/profile',
     element : <Profile/>,
     errorElement:<Error/>,
-    loader:profileLoader,
+    loader:profileLoader(store),
     children:[
       {
         index:true,
         element:<Resolved/>,
         errorElement:<ErrorElement/>,
-        loader:resolvedLoader,
+        loader:resolvedLoader(store),
       },
       {
         path:'/profile/items',
         element:<ProfileItems/>,
         errorElement:<ErrorElement/>,
-        loader:profileLoader,
+        loader:profileLoader(store),
         action:profileAction,
       },
     ]
   },
+  {
+    path:'/google',
+    element:<Google/>,
+    loader:googleLoader(store),
+  },
+  {
+    path:'/messages',
+    element:<Messages/>,
+    loader : messagesLoader,
+  }
 ]);
 
 function App() {

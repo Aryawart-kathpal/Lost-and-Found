@@ -14,3 +14,5 @@ export {default as PaginationContainer} from "./PaginationContainer";
 export {default as ProfileItems} from "./ProfileItems";
 export {default as Resolved} from "./Resolved";
 export {default as ProfileGrid} from "./ProfileGrid";
+export {default as ChatsList} from "./ChatsList";
+export {default as MessageBox} from "./MessageBox";

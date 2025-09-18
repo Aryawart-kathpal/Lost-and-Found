@@ -1,7 +1,7 @@
 import { toast } from "react-toastify";
 import { ItemsGrid,Filters } from "../components"
 import { customFetch } from "../utils";
-import { Link, useLoaderData, useLocation, useNavigate, useNavigation } from "react-router-dom";
+import { useLoaderData, useLocation, useNavigate, useNavigation } from "react-router-dom";
 import {Loading,PaginationContainer} from "../components";
 
 export const loader = async({request})=>{

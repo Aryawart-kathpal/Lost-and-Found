@@ -4,7 +4,7 @@ import { useState } from "react";
 const PaginationContainer = () => {
     const {pagination} = useLoaderData();
     const {page,pageSize,pageCount,total} = pagination;
-    console.log(pagination);
+    // console.log(pagination);
 
     const {search,pathname} = useLocation();
     const [activePage,setActivePage] = useState(page);

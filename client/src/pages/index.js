@@ -10,3 +10,6 @@ export {default as Landing} from "./Landing";
 export {default as VerifyEmail} from "./VerifyEmail";
 export {default as ResetPassword} from "./ResetPassword";
 export {default as SingleItem} from "./SingleItem";
+export {default as Logout}  from "./Logout";
+export {default as Google} from "./Google";
+export {default as Messages} from "./Messages";

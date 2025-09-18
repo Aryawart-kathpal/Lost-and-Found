@@ -7,6 +7,7 @@ export const loader = async({request}) =>{
   try {
     const response = await customFetch.get(`/items?featured=${featured}`)  
     // console.log(response.data.items);
+    // toast.success('Welcome to home page', {autoClose: 1000});
     return {items: response.data.items}
   } catch (error) {
     const errorMessage = error?.response?.data?.msg;

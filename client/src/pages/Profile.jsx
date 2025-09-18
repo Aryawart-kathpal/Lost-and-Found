@@ -7,7 +7,13 @@ import { useState } from "react";
 import { useSelector } from "react-redux";
 
 
-export const loader = async()=>{
+export const loader = (store)=> async()=>{
+
+  // const user = store.getState().userState.user;
+  // if(!user){
+  //   toast.error('Please login to continue');
+  //   return redirect('/login');
+  // }
 
   try {
     const response = await customFetch.get('/users/current');

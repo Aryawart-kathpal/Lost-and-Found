@@ -40,7 +40,7 @@ const Navbar = () => {
       </div>
 
       <div className="navbar-end">
-        {user?<Link to='/profile' className="btn btn-ghost capitalize text-[1.1rem] sm:flex hidden">Profile</Link>:
+        {user?<Link to='/logout' className="btn btn-ghost capitalize text-[1.1rem] sm:flex hidden">Logout</Link>:
         <Link to='/login' className="btn btn-ghost capitalize text-[1.1rem] sm:flex hidden">Log In</Link>
         }
 
